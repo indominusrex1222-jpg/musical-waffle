@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorin Utility Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PERSONAL TOOLKIT</p>
+        <h1>Sorin Utility Hub</h1>
+        <p class="subtitle">A tiny offline dashboard for study, storage, games, and quick calculations.</p>
+      </div>
+      <div class="status" id="status">Ready</div>
+    </header>
+
+    <section class="grid">
+      <article class="card timer-card">
+        <div class="card-head"><h2>Focus Timer</h2><span>Pomodoro</span></div>
+        <div class="timer" id="timer">25:00</div>
+        <div class="timer-controls">
+          <button id="startTimer">Start</button>
+          <button id="pauseTimer" class="secondary">Pause</button>
+          <button id="resetTimer" class="secondary">Reset</button>
+        </div>
+        <div class="presets">
+          <button data-minutes="25">25m</button>
+          <button data-minutes="45">45m</button>
+          <button data-minutes="60">60m</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2>Storage Planner</h2><span>GB</span></div>
+        <label>Free storage <input id="freeStorage" type="number" min="0" step="0.1" value="10"></label>
+        <label>Game/app total <input id="plannedApps" type="number" min="0" step="0.1" value="6"></label>
+        <label>Safety buffer <input id="buffer" type="number" min="0" step="0.1" value="2"></label>
+        <div class="result" id="storageResult">You have 2 GB spare after your buffer.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2>Study Score</h2><span>Marks</span></div>
+        <div class="row">
+          <label>Earned <input id="earned" type="number" min="0" value="18"></label>
+          <label>Total <input id="total" type="number" min="1" value="25"></label>
+        </div>
+        <div class="score" id="score">72%</div>
+        <div class="meter"><div id="meterFill"></div></div>
+      </article>
+
+      <article class="card quick-card">
+        <div class="card-head"><h2>Quick Calc</h2><span>Offline</span></div>
+        <input id="calc" class="calc" inputmode="decimal" placeholder="Example: 120/25+7">
+        <button id="calculate">Calculate</button>
+        <div class="result" id="calcResult">—</div>
+      </article>
+
+      <article class="card wide">
+        <div class="card-head"><h2>Randomizer</h2><span>Decision helper</span></div>
+        <textarea id="items" rows="4" placeholder="One option per line\nPlay GMod\nStudy science\nWork on Godot\nWatch astronomy videos"></textarea>
+        <button id="pick">Pick one</button>
+        <div class="result big" id="pickResult">Add a few options and let the machine decide.</div>
+      </article>
+
+      <article class="card wide">
+        <div class="card-head"><h2>Useful Notes</h2><span>Saved locally</span></div>
+        <textarea id="notes" rows="5" placeholder="Write reminders, ideas, project notes, or study points..."></textarea>
+        <div class="notes-actions">
+          <button id="saveNotes">Save notes</button>
+          <button id="clearNotes" class="secondary">Clear</button>
+          <span id="noteState">Nothing saved yet.</span>
+        </div>
+      </article>
+    </section>
+
+    <footer>Runs entirely in your browser. No account, backend, or external libraries.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
